@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&f[]=cabinet-grotesk@400,500,600,700,800&display=swap');
+
+/* ── Endeavor Exteriors Design System ─────────────────────────────────────── */
+/* Field-ops platform: structured, authoritative, high-contrast. Dark-first.   */
+/* Primary accent: Endeavor Blue (#1B5FA8) — trust, precision, expertise.      */
+/* Status colors strictly reserved for data; neutral surfaces everywhere else. */
+
+@layer base {
+  :root {
+    /* Surfaces — light mode */
+    --background: 220 14% 96%;
+    --foreground: 222 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 25% 12%;
+
+    /* Primary — Endeavor Blue */
+    --primary: 213 72% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary */
+    --secondary: 220 13% 91%;
+    --secondary-foreground: 222 20% 20%;
+
+    /* Muted */
+    --muted: 220 13% 94%;
+    --muted-foreground: 220 8% 46%;
+
+    /* Accent */
+    --accent: 213 72% 95%;
+    --accent-foreground: 213 72% 30%;
+
+    /* Status colors */
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders */
+    --border: 220 10% 88%;
+    --input: 220 10% 88%;
+    --ring: 213 72% 38%;
+
+    --radius: 0.5rem;
+
+    /* Chart colors */
+    --chart-1: 213 72% 38%;
+    --chart-2: 142 60% 38%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 262 60% 50%;
+    --chart-5: 18 78% 48%;
+
+    /* Custom */
+    --sidebar-background: 222 28% 14%;
+    --sidebar-foreground: 220 15% 80%;
+    --sidebar-primary: 213 72% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 28% 20%;
+    --sidebar-accent-foreground: 220 15% 90%;
+    --sidebar-border: 222 22% 22%;
+    --sidebar-ring: 213 72% 55%;
+  }
+
+  .dark {
+    --background: 222 30% 9%;
+    --foreground: 220 15% 88%;
+    --card: 222 28% 12%;
+    --card-foreground: 220 15% 88%;
+    --popover: 222 28% 12%;
+    --popover-foreground: 220 15% 88%;
+
+    --primary: 213 72% 58%;
+    --primary-foreground: 222 30% 8%;
+
+    --secondary: 222 22% 18%;
+    --secondary-foreground: 220 15% 80%;
+
+    --muted: 222 22% 16%;
+    --muted-foreground: 220 8% 56%;
+
+    --accent: 213 72% 20%;
+    --accent-foreground: 213 72% 80%;
+
+    --destructive: 0 60% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 18% 22%;
+    --input: 222 18% 22%;
+    --ring: 213 72% 58%;
+
+    --chart-1: 213 72% 58%;
+    --chart-2: 142 52% 48%;
+    --chart-3: 38 85% 58%;
+    --chart-4: 262 52% 62%;
+    --chart-5: 18 70% 58%;
+
+    --sidebar-background: 222 32% 7%;
+    --sidebar-foreground: 220 15% 78%;
+    --sidebar-primary: 213 72% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 28% 14%;
+    --sidebar-accent-foreground: 220 15% 88%;
+    --sidebar-border: 222 22% 16%;
+    --sidebar-ring: 213 72% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'General Sans', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cabinet Grotesk', 'General Sans', system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .font-display {
+    font-family: 'Cabinet Grotesk', 'General Sans', system-ui, sans-serif;
+  }
+
+  /* Numeric data: tabular figures for clean column alignment */
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+/* ── Shimmer skeleton ──────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* ── Score band badges ─────────────────────────────────────────────────────── */
+.band-high    { @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400; }
+.band-active  { @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400; }
+.band-nurture { @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400; }
+.band-low     { @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400; }
+
+/* ── Occupancy status chips ────────────────────────────────────────────────── */
+.occ-owner_occupied  { @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400; }
+.occ-likely_owner    { @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400; }
+.occ-unknown         { @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400; }
+.occ-likely_rental   { @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400; }
+.occ-confirmed_rental { @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400; }
+.occ-needs_review    { @apply bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400; }
+
+/* ── Disposition pills ─────────────────────────────────────────────────────── */
+.disp-appointment_set    { @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400; }
+.disp-owner_answered     { @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400; }
+.disp-inspection_requested { @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400; }
+.disp-no_answer          { @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400; }
+.disp-come_back_later    { @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400; }
+.disp-not_interested     { @apply bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400; }
+.disp-tenant_answered    { @apply bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400; }
+.disp-needs_manager_review { @apply bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400; }
+.disp-bad_address        { @apply bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400; }
+.disp-do_not_knock       { @apply bg-red-200 text-red-900 dark:bg-red-950 dark:text-red-300; }
+.disp-vacant             { @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400; }
+
+/* ── Scrollable main area ──────────────────────────────────────────────────── */
+.main-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  height: 100%;
+}
+
+/* ── Lead quality score bar ────────────────────────────────────────────────── */
+.score-bar-fill-high    { background: #16a34a; }
+.score-bar-fill-active  { background: #2563eb; }
+.score-bar-fill-nurture { background: #d97706; }
+.score-bar-fill-low     { background: #9ca3af; }
+
+/* ── Division color dots ───────────────────────────────────────────────────── */
+.div-roofing       { @apply bg-blue-500; }
+.div-siding        { @apply bg-green-500; }
+.div-windows_doors { @apply bg-amber-500; }
+.div-multifamily   { @apply bg-purple-500; }
+
+/* ── Appointment status ────────────────────────────────────────────────────── */
+.appt-scheduled  { @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400; }
+.appt-confirmed  { @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400; }
+.appt-completed  { @apply bg-green-200 text-green-900 dark:bg-green-900/50 dark:text-green-300; }
+.appt-cancelled  { @apply bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400; }
+.appt-no_show    { @apply bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400; }
+.appt-rescheduled { @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400; }
